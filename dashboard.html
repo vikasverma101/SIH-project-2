@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Farm Management Portal – Dashboard</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:," />
+</head>
+
+<body data-page="dashboard">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="dashboard.html">
+                <span class="logo-mark">🛡️</span>
+                <span class="logo-text">DFMP</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle">Menu</button>
+            <nav class="site-nav" aria-label="Primary Navigation">
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="livestock.html">Livestock Registry</a></li>
+                    <li><a href="amu-logging.html">AMU Logging</a></li>
+                    <li><a href="alerts.html">Alerts</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <span id="role-badge" class="badge" aria-live="polite"></span>
+                <button id="logout-btn" class="btn btn-outline btn-xs">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <h1>Dashboard</h1>
+            <p>Overview of treatments, alerts, and compliance.</p>
+        </section>
+
+        <section class="cards-grid" id="stats-cards" aria-label="Usage Stats">
+            <article class="card stat">
+                <h3>Total Animals</h3>
+                <p class="stat-value" id="stat-animals">0</p>
+            </article>
+            <article class="card stat">
+                <h3>Active Alerts</h3>
+                <p class="stat-value" id="stat-alerts">0</p>
+            </article>
+            <article class="card stat">
+                <h3>MRL Violations</h3>
+                <p class="stat-value" id="stat-violations">0</p>
+            </article>
+            <article class="card stat">
+                <h3>Total Treatments</h3>
+                <p class="stat-value" id="stat-treatments">0</p>
+            </article>
+        </section>
+
+        <section class="chart-section" aria-label="Sample Charts">
+            <h2 class="section-title">AMU Usage (Sample)</h2>
+            <div class="card chart-card">
+                <svg class="bar-chart" viewBox="0 0 320 180" role="img" aria-label="Bar chart sample for treatments per month">
+            <desc>Static sample data for demo purposes.</desc>
+            <g transform="translate(40,10)">
+              <line x1="0" y1="150" x2="260" y2="150" class="axis" />
+              <g class="bars">
+                <rect x="10" y="60" width="30" height="90" class="bar" />
+                <rect x="60" y="40" width="30" height="110" class="bar" />
+                <rect x="110" y="90" width="30" height="60" class="bar" />
+                <rect x="160" y="30" width="30" height="120" class="bar" />
+                <rect x="210" y="80" width="30" height="70" class="bar" />
+              </g>
+              <g class="labels" font-size="10" fill="currentColor">
+                <text x="25" y="165" text-anchor="middle">Jan</text>
+                <text x="75" y="165" text-anchor="middle">Feb</text>
+                <text x="125" y="165" text-anchor="middle">Mar</text>
+                <text x="175" y="165" text-anchor="middle">Apr</text>
+                <text x="225" y="165" text-anchor="middle">May</text>
+              </g>
+            </g>
+          </svg>
+            </div>
+        </section>
+
+        <section class="table-section" aria-label="Recent Activities">
+            <div class="table-header">
+                <h2 class="section-title">Recent Activities</h2>
+                <a class="btn btn-outline" href="amu-logging.html">Add New</a>
+            </div>
+            <div class="card table-card">
+                <div class="table-responsive">
+                    <table class="data-table" id="records-table">
+                        <thead>
+                            <tr>
+                                <th>Animal ID</th>
+                                <th>Drug</th>
+                                <th>Dose</th>
+                                <th>Date</th>
+                                <th>Withdrawal End</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Rows injected by script.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Team: <strong>THE ZENITH</strong> • Contact: contact@example.com</p>
+            <p class="copyright">© <span id="year"></span> Digital Farm Management Portal</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

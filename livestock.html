@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Digital Farm Management Portal – Livestock Registry</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:," />
+</head>
+
+<body data-page="livestock">
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="dashboard.html">
+                <span class="logo-mark">🛡️</span>
+                <span class="logo-text">DFMP</span>
+            </a>
+            <button class="nav-toggle" id="nav-toggle">Menu</button>
+            <nav class="site-nav" aria-label="Primary Navigation">
+                <ul>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="livestock.html">Livestock Registry</a></li>
+                    <li><a href="amu-logging.html">AMU Logging</a></li>
+                    <li><a href="alerts.html">Alerts</a></li>
+                    <li><a href="analytics.html">Analytics</a></li>
+                    <li><a href="about.html">About</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <span id="role-badge" class="badge" aria-live="polite"></span>
+                <button id="logout-btn" class="btn btn-outline btn-xs">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="page-header">
+            <h1>Livestock Registry</h1>
+            <p>Manage animals and health records.</p>
+        </section>
+
+        <section class="table-section" aria-label="Animals Table">
+            <div class="table-header">
+                <h2 class="section-title">Animals</h2>
+            </div>
+            <div class="card table-card">
+                <div class="table-responsive">
+                    <table class="data-table" id="animals-table">
+                        <thead>
+                            <tr>
+                                <th>Animal ID</th>
+                                <th>Species</th>
+                                <th>Breed</th>
+                                <th>Age</th>
+                                <th>Vaccination Status</th>
+                                <th>Health Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section aria-label="Add Animal">
+            <form id="animal-form" class="card form-card" novalidate>
+                <h2 class="section-title">Add New Animal</h2>
+                <div class="form-grid">
+                    <div class="form-field">
+                        <label for="aId">Animal ID</label>
+                        <input id="aId" name="aId" type="text" required placeholder="e.g., COW-101" />
+                    </div>
+                    <div class="form-field">
+                        <label for="species">Species</label>
+                        <input id="species" name="species" type="text" required placeholder="e.g., Cattle" />
+                    </div>
+                    <div class="form-field">
+                        <label for="breed">Breed</label>
+                        <input id="breed" name="breed" type="text" placeholder="e.g., Holstein" />
+                    </div>
+                    <div class="form-field">
+                        <label for="age">Age</label>
+                        <input id="age" name="age" type="text" placeholder="e.g., 3 years" />
+                    </div>
+                    <div class="form-field">
+                        <label for="vaccination">Vaccination History</label>
+                        <input id="vaccination" name="vaccination" type="text" placeholder="e.g., FMD up-to-date" />
+                    </div>
+                    <div class="form-field form-field-full">
+                        <label for="notes">Notes</label>
+                        <textarea id="notes" name="notes" rows="3" placeholder="Health notes"></textarea>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Add Animal</button>
+                </div>
+                <p id="animal-message" class="form-message" role="status" aria-live="polite"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>Team: <strong>THE ZENITH</strong> • Contact: contact@example.com</p>
+            <p class="copyright">© <span id="year"></span> Digital Farm Management Portal</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
